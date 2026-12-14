@@ -1,0 +1,133 @@
+import { AudioPrivacySettings, LatencyProfileId, VoicePreset } from './types';
+
+export const VOICE_PRESETS: VoicePreset[] = [
+  {
+    id: 'soft-sweet',
+    name: 'Soft Sweet',
+    character: 'Natural · Gentle',
+    description: 'Balanced feminine lift with trimmed chest lows and silky upper softness for natural conversation.',
+    pitchLabel: '+3.6 st',
+    params: {
+      pitchSemitones: 3.6,
+      chestCutHz: 155,
+      mudCutDb: -3.4,
+      formantFreqHz: 1350,
+      formantGainDb: 2.2,
+      sweetnessDb: 3.2,
+      airGainDb: 2.8,
+      softnessCutoffHz: 11800,
+      warmthMix: 0.08,
+      outputGain: 1.08,
+    },
+  },
+  {
+    id: 'natural-clear',
+    name: 'Natural Clear',
+    character: 'Everyday · Crisp',
+    description: 'Subtle pitch elevation with transparent vocal clarity designed to avoid synthetic artifacts.',
+    pitchLabel: '+2.8 st',
+    params: {
+      pitchSemitones: 2.8,
+      chestCutHz: 140,
+      mudCutDb: -2.6,
+      formantFreqHz: 1220,
+      formantGainDb: 1.6,
+      sweetnessDb: 2.4,
+      airGainDb: 1.8,
+      softnessCutoffHz: 13200,
+      warmthMix: 0.04,
+      outputGain: 1.05,
+    },
+  },
+  {
+    id: 'velvet-warm',
+    name: 'Velvet Warm',
+    character: 'Calm · Soothing',
+    description: 'Warm, relaxed alto feminine timbre with rounded highs and smooth intimate compression.',
+    pitchLabel: '+2.3 st',
+    params: {
+      pitchSemitones: 2.3,
+      chestCutHz: 130,
+      mudCutDb: -1.8,
+      formantFreqHz: 1120,
+      formantGainDb: 1.2,
+      sweetnessDb: 2.0,
+      airGainDb: 1.4,
+      softnessCutoffHz: 9800,
+      warmthMix: 0.11,
+      outputGain: 1.06,
+    },
+  },
+  {
+    id: 'airy-whisper',
+    name: 'Airy Silk',
+    character: 'Breathy · Delicate',
+    description: 'Delicate breathy sheen with elevated high-air presence and soft dynamic evening.',
+    pitchLabel: '+4.0 st',
+    params: {
+      pitchSemitones: 4.0,
+      chestCutHz: 170,
+      mudCutDb: -4.0,
+      formantFreqHz: 1480,
+      formantGainDb: 2.6,
+      sweetnessDb: 3.6,
+      airGainDb: 4.4,
+      softnessCutoffHz: 12400,
+      warmthMix: 0.12,
+      outputGain: 1.1,
+    },
+  },
+  {
+    id: 'bright-lively',
+    name: 'Bright Lively',
+    character: 'Youthful · Energetic',
+    description: 'Higher sparkling soprano lift with crisp upper formants for playful gaming and streaming tests.',
+    pitchLabel: '+4.9 st',
+    params: {
+      pitchSemitones: 4.9,
+      chestCutHz: 185,
+      mudCutDb: -4.4,
+      formantFreqHz: 1620,
+      formantGainDb: 3.1,
+      sweetnessDb: 3.8,
+      airGainDb: 3.5,
+      softnessCutoffHz: 12800,
+      warmthMix: 0.06,
+      outputGain: 1.12,
+    },
+  },
+];
+
+export const LATENCY_PROFILES: Record<
+  LatencyProfileId,
+  { label: string; windowMs: number; description: string }
+> = {
+  'ultra-low': {
+    label: 'Ultra-Low',
+    windowMs: 22,
+    description: '22 ms grain window · Fastest response for live headphone monitoring',
+  },
+  balanced: {
+    label: 'Balanced',
+    windowMs: 32,
+    description: '32 ms grain window · Recommended sweet spot for natural tone & speed',
+  },
+  smooth: {
+    label: 'Smooth Natural',
+    windowMs: 42,
+    description: '42 ms grain window · Maximum pitch smoothness with slightly more delay',
+  },
+};
+
+export const DEFAULT_PRIVACY_SETTINGS: AudioPrivacySettings = {
+  latencyProfile: 'balanced',
+  noiseGateEnabled: true,
+  noiseGateThresholdDb: -46,
+  echoCancellation: true,
+  noiseSuppression: true,
+  autoGainControl: false,
+  autoMuteOnBackground: true,
+  autoClearTestClip: false,
+  headphoneSafetyCap: true,
+  selectedDeviceId: 'default',
+};

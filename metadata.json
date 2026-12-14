@@ -1,0 +1,6 @@
+{
+  "name": "NITYA VOICE",
+  "description": "Low-latency mobile voice changer prototype with soft, natural female voice presets, private voice testing, and an Android-ready decoupled DSP architecture.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
